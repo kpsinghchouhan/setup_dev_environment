@@ -1,7 +1,8 @@
 ---
 # Ansible connection variables for macOS hosts
 ansible_connection: ssh
-ansible_user: kpsingh
+# Replace with your SSH user on the Mac
+ansible_user: your-mac-user
 
 # Roles to be included for macOS hosts
 install_nerd_font: true

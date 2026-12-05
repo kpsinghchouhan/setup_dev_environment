@@ -1,0 +1,5 @@
+---
+# Ansible connection variables for Linux hosts
+ansible_connection: local
+# Replace with your user on the Linux controller
+ansible_user: your-linux-user
