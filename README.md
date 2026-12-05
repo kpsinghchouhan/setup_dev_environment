@@ -78,10 +78,17 @@ macOS host (bootstrap_macos.sh: Homebrew, VirtualBox, Vagrant)
    ansible-galaxy collection install -r collections/requirements.yml
    ```
 
-5. Edit the inventory for your machines (see [Configuration](#configuration)):
+5. Create your own inventory from the example and edit it for your machines (see [Configuration](#configuration)):
+
+   ```bash
+   cp -r inventory.example inventory
+   ```
+
    - Hostnames and IP addresses go in `inventory/hosts.yml`.
    - Connection users go in `inventory/group_vars/linux_hosts.yml` and `inventory/group_vars/macos_hosts.yml`.
    - Your Git identity (`git_user_name` and `git_user_email`) goes in `inventory/group_vars/all.yml`.
+
+   `inventory/` is ignored by git, so your settings stay local and `git pull` never conflicts with them.
 
 6. Run the playbook:
 
@@ -132,6 +139,14 @@ turn a tool on by setting its variable in the inventory.
 
 ## Configuration
 
+The repository ships a template inventory in `inventory.example/` with placeholder hosts, users and Git
+identity. Copy it to `inventory/` (ignored by git), which `ansible.cfg` uses by default. To keep your inventory
+somewhere else, such as a private dotfiles repository, pass it with `-i`:
+
+```bash
+ansible-playbook site.yml -K -i ~/dotfiles/ansible-inventory/hosts.yml
+```
+
 Variables are read in this order, with later files overriding earlier ones:
 
 1. `inventory/group_vars/all.yml`: settings for every host, including the cross-platform tools and your Git identity.
@@ -146,7 +161,8 @@ git_user_name: 'Your Name'
 git_user_email: 'you@example.com'
 ```
 
-To skip a tool on one machine, create a host_vars file for it. For example, `inventory/host_vars/kp-comp-mac-01.local.yml`:
+To skip a tool on one machine, create a host_vars file for it (see `inventory.example/host_vars/example-host.yml.sample`).
+For example, `inventory/host_vars/my-mac.local.yml`:
 
 ```yaml
 ---
@@ -165,13 +181,14 @@ install_virtualbox: false
 ├── .vscode/extensions.json  # Recommended VS Code extensions
 ├── collections/
 │   └── requirements.yml     # Required collections
-├── inventory/
+├── inventory.example/       # Template inventory; copy it to inventory/
 │   ├── hosts.yml            # Hosts and groups
 │   ├── group_vars/
 │   │   ├── all.yml
 │   │   ├── linux_hosts.yml
 │   │   └── macos_hosts.yml
-│   └── host_vars/           # Optional per-host overrides
+│   └── host_vars/           # Optional per-host overrides (sample file)
+├── inventory/               # Your inventory (ignored by git)
 ├── ansible-navigator.yml    # ansible-navigator settings
 ├── ansible.cfg              # Ansible settings
 ├── bootstrap_linux.sh       # Installs ansible-dev-tools on the controller

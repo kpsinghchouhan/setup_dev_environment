@@ -1,0 +1,11 @@
+---
+# Example per-host overrides. Copy this file to inventory/host_vars/<hostname>.yml,
+# where <hostname> matches a host in inventory/hosts.yml (for example my-mac.local.yml).
+# Ansible ignores this .sample file.
+
+# Skip tools on this machine
+# install_notion: false
+# install_virtualbox: false
+
+# Use a different Git identity on this machine
+# git_user_email: 'you@work.example.com'

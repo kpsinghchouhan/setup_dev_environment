@@ -1,6 +1,8 @@
 .logs/*
 *.retry
 *.vault
+# Personal inventory; copy it from inventory.example/
+inventory/
 collections/*
 !collections/ansible_collections
 !collections/requirements.yml
