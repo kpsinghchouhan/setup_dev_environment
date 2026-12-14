@@ -135,7 +135,7 @@ turn a tool on by setting its variable in the inventory.
 | Zed                  | `zed`                  | `install_zed`                  | macOS          | `macos_hosts.yml` |
 | Notion               | `notion`               | `install_notion`               | macOS          | `macos_hosts.yml` |
 | VirtualBox           | `virtualbox`           | `install_virtualbox`           | macOS          | `macos_hosts.yml` |
-| HashiCorp Vagrant    | `hashicorp_vagrant`    | `install_hashicorp_vagrant`    | macOS          | `macos_hosts.yml` |
+| Vagrant              | `vagrant`              | `install_vagrant`              | macOS          | `macos_hosts.yml` |
 
 ## Configuration
 
