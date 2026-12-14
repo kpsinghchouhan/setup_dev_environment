@@ -175,17 +175,17 @@
       tags:
         - virtualbox
 
-    - name: Include role to install HashiCorp Vagrant on macOS
+    - name: Include role to install Vagrant on macOS
       ansible.builtin.include_role:
-        name: kpsinghchouhan.developer_roles.hashicorp_vagrant
+        name: kpsinghchouhan.developer_roles.vagrant
         apply:
           tags:
-            - hashicorp_vagrant
+            - vagrant
       when:
         - ansible_facts['distribution'] == 'MacOSX'
-        - install_hashicorp_vagrant | default(false)
+        - install_vagrant | default(false)
       tags:
-        - hashicorp_vagrant
+        - vagrant
 
   post_tasks:
     - name: Print completion message
