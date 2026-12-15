@@ -5,4 +5,4 @@ collections:
 
   - name: https://github.com/kpsinghchouhan/developer_roles
     type: git
-    version: main
+    version: "1.0.0"
