@@ -47,6 +47,16 @@
       tags:
         - gh
 
+    - name: Include role to install Google Cloud CLI
+      ansible.builtin.include_role:
+        name: kpsinghchouhan.developer_roles.gcloud_cli
+        apply:
+          tags:
+            - gcloud_cli
+      when: install_gcloud_cli | default(false)
+      tags:
+        - gcloud_cli
+
     - name: Include role to install Nerd fonts
       ansible.builtin.include_role:
         name: kpsinghchouhan.developer_roles.nerd_font
@@ -68,6 +78,16 @@
       when: install_starship | default(false)
       tags:
         - starship
+
+    - name: Include role to install Antigravity
+      ansible.builtin.include_role:
+        name: kpsinghchouhan.developer_roles.antigravity
+        apply:
+          tags:
+            - antigravity
+      when: install_antigravity | default(false)
+      tags:
+        - antigravity
 
     - name: Include role to install Claude
       ansible.builtin.include_role:
@@ -103,6 +123,17 @@
       tags:
         - ghostty
 
+    - name: Include role to install Rex terminal multiplexer
+      ansible.builtin.include_role:
+        name: kpsinghchouhan.developer_roles.rex
+        apply:
+          tags:
+            - rex
+      when:
+        - install_rex | default(false)
+      tags:
+        - rex
+
     - name: Include role to install Google Chrome on macOS
       ansible.builtin.include_role:
         name: kpsinghchouhan.developer_roles.google_chrome
@@ -126,6 +157,18 @@
         - install_google_drive | default(false)
       tags:
         - google_drive
+
+    - name: Include role to install Bitwarden on macOS
+      ansible.builtin.include_role:
+        name: kpsinghchouhan.developer_roles.bitwarden
+        apply:
+          tags:
+            - bitwarden
+      when:
+        - ansible_facts['distribution'] == 'MacOSX'
+        - install_bitwarden | default(false)
+      tags:
+        - bitwarden
 
     - name: Include role to install Visual Studio Code on macOS
       ansible.builtin.include_role:
