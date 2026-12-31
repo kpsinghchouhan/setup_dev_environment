@@ -124,13 +124,17 @@ turn a tool on by setting its variable in the inventory.
 | -------------------- | ---------------------- | ------------------------------ | -------------- | ----------------- |
 | Git                  | `git`                  | `install_git`                  | Ubuntu, macOS  | `all.yml`         |
 | GitHub CLI           | `gh`                   | `install_gh`                   | Ubuntu, macOS  | `all.yml`         |
+| Google Cloud CLI     | `gcloud_cli`           | `install_gcloud_cli`           | Ubuntu, macOS  | `all.yml`         |
 | Starship prompt      | `starship`             | `install_starship`             | Ubuntu, macOS  | `all.yml`         |
+| Antigravity          | `antigravity`          | `install_antigravity`          | Ubuntu, macOS  | `all.yml`         |
 | Claude               | `claude`               | `install_claude`               | Ubuntu, macOS  | `all.yml`         |
+| Rex                  | `rex`                  | `install_rex`                  | Ubuntu, macOS  | `all.yml`         |
 | Nerd Fonts           | `nerd_font`            | `install_nerd_font`            | macOS          | `macos_hosts.yml` |
 | Adobe Acrobat Reader | `adobe_acrobat_reader` | `install_adobe_acrobat_reader` | macOS          | `macos_hosts.yml` |
 | Ghostty              | `ghostty`              | `install_ghostty`              | macOS          | `macos_hosts.yml` |
 | Google Chrome        | `google_chrome`        | `install_google_chrome`        | macOS          | `macos_hosts.yml` |
 | Google Drive         | `google_drive`         | `install_google_drive`         | macOS          | `macos_hosts.yml` |
+| Bitwarden            | `bitwarden`            | `install_bitwarden`            | macOS          | `macos_hosts.yml` |
 | Visual Studio Code   | `visual_studio_code`   | `install_visual_studio_code`   | macOS          | `macos_hosts.yml` |
 | Zed                  | `zed`                  | `install_zed`                  | macOS          | `macos_hosts.yml` |
 | Notion               | `notion`               | `install_notion`               | macOS          | `macos_hosts.yml` |
