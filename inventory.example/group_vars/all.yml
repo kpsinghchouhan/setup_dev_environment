@@ -6,10 +6,17 @@ ansible_python_interpreter: /usr/bin/python3
 # Roles to be included for all hosts
 install_git: true
 install_gh: true
+install_gcloud_cli: true
 install_starship: true
 install_claude: true
+install_antigravity: true
+install_rex: true
 
 # Git variables: replace these placeholders with your own identity,
 # or override them in inventory/host_vars/<hostname>.yml
-git_user_name: 'Your Name'
-git_user_email: 'you@example.com'
+git_user_name: "Your Name"
+git_user_email: "you@example.com"
+git_user_signingkey: "{{ ansible_facts['env']['HOME'] }}/.ssh/id_ed25519_signing.pub"
+git_gpg_ssh_allowed_signers_file: "{{ ansible_facts['env']['HOME'] }}/.ssh/allowed_signers"
+git_commit_gpgsign: "true"
+git_tag_gpgsign: "true"
